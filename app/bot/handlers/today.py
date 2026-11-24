@@ -79,7 +79,7 @@ async def today_handler(
     )
 
     await message.answer(
-        "😎 GTA VI уже вышла — оплачивайте зарубежные сервисы с <a href='https://platipomiru.com/?code=UDADY2XA'>Плати по миру</a>. 5$ за открытие карты",
+        "😎 Оплачивайте зарубежные сервисы с <a href='https://platipomiru.com/?code=UDADY2XA'>Плати по миру</a>. 5$ за открытие карты",
         link_preview_options={"is_disabled": True}
     )
 
