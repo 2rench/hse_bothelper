@@ -327,9 +327,9 @@ def build_calendar(
         ).strip().lower()
 
         if lesson_type == "семинар":
-            summary = f"(с) {summary}"
+            summary = f"С. {summary}"
         elif lesson_type == "лекция":
-            summary = f"(л) {summary}"
+            summary = f"Л. {summary}"
 
         description_parts = []
 
