@@ -60,22 +60,15 @@ def extract_schedule_key(
 
 def find_existing_file(
     db: Session,
-    schedule_key: str,
+    file_url: str,
 ):
-    files = (
+    return (
         db.query(ScheduleFile)
-        .all()
+        .filter(
+            ScheduleFile.file_url == file_url
+        )
+        .first()
     )
-
-    for file in files:
-
-        if extract_schedule_key(
-            file.file_name
-        ) == schedule_key:
-
-            return file
-
-    return None
 
 
 def get_group_signatures(
@@ -185,7 +178,7 @@ def check_updates():
 
         existing = find_existing_file(
             db,
-            schedule_key,
+            item["url"],
         )
 
         content = download_file(

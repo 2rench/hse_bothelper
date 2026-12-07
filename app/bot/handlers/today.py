@@ -79,7 +79,7 @@ async def today_handler(
     )
 
     await message.answer(
-        "😎 Оплачивайте зарубежные сервисы с <a href='https://platipomiru.com/?code=UDADY2XA'>Плати по миру</a>. 5$ за открытие карты",
+        "🍏 Скидка до 20% в ЗЯ по промокоду <a href='https://go.2038.pro/af2f4b64c3bfa2a1?erid=LdtCKFJmG&m=61'>СТАРТ</a>",
         link_preview_options={"is_disabled": True}
     )
 
