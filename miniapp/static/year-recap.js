@@ -34,7 +34,7 @@
             { number: `>${number(counts.week, fallbackStats.week)}`, description: "раз смотрели расписание на неделю" },
             { number: "1 000", description: "запросов за 15 минут было к мини-апп" },
             { number: "165 000", description: "минут непрерывно работаем с 1 сентября. Это примерно 0,31 светового года.", compact: true },
-            { number: "12 мс", description: "затакое время отдаём ответ с сервера. В 20 раз быстрее реакции человека", compact: true },
+            { number: "12 мс", description: "за такое время отдаём ответ с сервера. В 20 раз быстрее реакции человека", compact: true },
             { number: `>${number(counts.today, fallbackStats.today)}`, description: "раз смотрели расписание на сегодня" },
             { number: "РИС", description: "больше всех смотрели расписание в этом году", note: "В следующем сезоне сможем точно определить самую активную группу." },
             { title: "35 дней подписки ИВИ", description: "Если сейчас подписки нет — бесплатно ✌️", kind: "gift" },
