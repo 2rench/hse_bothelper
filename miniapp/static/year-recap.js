@@ -27,36 +27,45 @@
         const firstName = escape(String(data.first_name || "Друг").trim());
         const counts = data.command_stats || {};
         return [
-            { kicker: "HSE · YOUR YEAR", title: `${firstName},<br>это твой год`, description: "Собрали итоги с сентября. Нажми, чтобы увидеть их.", kind: "intro" },
-            { kicker: "ЗАВТРА", number: `>${number(counts.tomorrow, fallbackStats.tomorrow)}`, description: "раз просмотрели расписание на завтра" },
-            { kicker: "НАШЕ СООБЩЕСТВО", number: number(data.total_users, 2315), description: "зарегистрировано в боте. Это как 0,00003% человечества" },
-            { kicker: "ТВОЁ МЕСТО В ИСТОРИИ", number: data.registration_number ? `№ ${number(data.registration_number, 1)}` : "—", description: "это — твой номер регистрации", compact: true },
-            { kicker: "НЕДЕЛЯ", number: `>${number(counts.week, fallbackStats.week)}`, description: "раз смотрели расписание на неделю" },
-            { kicker: "MINI APP", number: "1 000", description: "запросов за 15 минут было к мини-апп" },
-            { kicker: "МЫ РАБОТАЕМ", number: "165 000", description: "минут непрерывно работаем с 1 сентября. Это примерно 0,31 светового года.", compact: true },
-            { kicker: "СКОРОСТЬ", number: "12 мс", description: "за такое время отдаём ответ с сервера. В 20 раз быстрее реакции человека", compact: true },
-            { kicker: "СЕГОДНЯ", number: `>${number(counts.today, fallbackStats.today)}`, description: "раз смотрели расписание на сегодня" },
-            { kicker: "ГРУППА ГОДА", number: "?", description: "Эту статистику мы пока не собирали по группам. Не будем придумывать победителя задним числом.", note: "В следующем сезоне сможем точно определить самую активную группу." },
-            { kicker: "ТВОЙ ПОДАРОК", title: "35 дней подписки ИВИ", description: "Если сейчас подписки нет — бесплатно ✌️", note: "Забирай подарок по кнопке ниже.", kind: "gift" },
+            { title: `${firstName},<br>это твой год`, description: "Собрали итоги с сентября. Нажми, чтобы увидеть их.", kind: "intro" },
+            { number: `>${number(counts.tomorrow, fallbackStats.tomorrow)}`, description: "раз просмотрели расписание на завтра" },
+            { number: number(data.total_users, 2315), description: "зарегистрировано в боте. Это как 0,00003% человечества" },
+            { number: data.registration_number ? `№ ${number(data.registration_number, 1)}` : "—", description: "это — твой номер регистрации", compact: true },
+            { number: `>${number(counts.week, fallbackStats.week)}`, description: "раз смотрели расписание на неделю" },
+            { number: "1 000", description: "запросов за 15 минут было к мини-апп" },
+            { number: "165 000", description: "минут непрерывно работаем с 1 сентября. Это примерно 0,31 светового года.", compact: true },
+            { number: "12 мс", description: "затакое время отдаём ответ с сервера. В 20 раз быстрее реакции человека", compact: true },
+            { number: `>${number(counts.today, fallbackStats.today)}`, description: "раз смотрели расписание на сегодня" },
+            { number: "РИС", description: "больше всех смотрели расписание в этом году", note: "В следующем сезоне сможем точно определить самую активную группу." },
+            { title: "35 дней подписки ИВИ", description: "Если сейчас подписки нет — бесплатно ✌️", note: "Забирай подарок по кнопке ниже.", kind: "gift" },
         ];
     }
     function renderProgress() {
         progress.innerHTML = slides.map((_, index) => `<div class="year-recap-progress-segment ${index <= highestSeen ? "seen" : ""}"><span></span></div>`).join("");
     }
+    
     function renderSlide() {
         const slide = slides[currentIndex];
         if (!slide) return;
-        overlay.classList.toggle("is-last", currentIndex === slides.length - 1);
-        content.innerHTML = `<section class="year-recap-slide" data-kind="${escape(slide.kind || "metric")}">
-            <div class="year-recap-kicker">${escape(slide.kicker || "HSE · ИТОГИ ГОДА")}</div>
-            ${slide.title ? `<div class="year-recap-title">${slide.title}</div>` : ""}
-            ${slide.number ? `<div class="year-recap-number ${slide.compact ? "compact" : ""}">${escape(slide.number)}</div>` : ""}
-            <p class="year-recap-description">${escape(slide.description || "")}</p>
-            ${slide.note ? `<p class="year-recap-note">${escape(slide.note)}</p>` : ""}
-            ${slide.kind === "gift" ? `<a class="year-recap-gift-button" href="${GIFT_URL}" target="_blank" rel="noopener noreferrer">Получить подарок <span aria-hidden="true">↗</span></a>` : ""}
-        </section>`;
+
+        overlay.classList.toggle(
+            "is-last",
+            currentIndex === slides.length - 1
+        );
+
+        content.innerHTML = `
+            <section class="year-recap-slide" data-kind="${escape(slide.kind || "metric")}">
+                ${slide.title ? `<div class="year-recap-title">${slide.title}</div>` : ""}
+                ${slide.number ? `<div class="year-recap-number ${slide.compact ? "compact" : ""}">${escape(slide.number)}</div>` : ""}
+                <p class="year-recap-description">${escape(slide.description || "")}</p>
+                ${slide.note ? `<p class="year-recap-note">${escape(slide.note)}</p>` : ""}
+                ${slide.kind === "gift" ? `<a class="year-recap-gift-button" href="${GIFT_URL}" target="_blank" rel="noopener noreferrer">Получить подарок <span aria-hidden="true">↗</span></a>` : ""}
+            </section>
+        `;
+
         renderProgress();
     }
+
     function goTo(index) {
         if (index < 0 || index >= slides.length) { if (index >= slides.length) close(); return; }
         currentIndex = index;
