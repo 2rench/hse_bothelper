@@ -30,14 +30,14 @@
             { title: `${firstName},<br>это твой год`, description: "Собрали итоги с сентября. Нажми, чтобы увидеть их.", kind: "intro" },
             { number: `>${number(counts.tomorrow, fallbackStats.tomorrow)}`, description: "раз просмотрели расписание на завтра" },
             { number: number(data.total_users, 2315), description: "зарегистрировано в боте. Это как 0,00003% человечества" },
-            { number: data.registration_number ? `№ ${number(data.registration_number, 1)}` : "—", description: "это — твой номер регистрации", compact: true },
+            { number: data.registration_number ? `${number(data.registration_number, 1)}` : "—", description: "это — твой номер регистрации", compact: true },
             { number: `>${number(counts.week, fallbackStats.week)}`, description: "раз смотрели расписание на неделю" },
             { number: "1 000", description: "запросов за 15 минут было к мини-апп" },
             { number: "165 000", description: "минут непрерывно работаем с 1 сентября. Это примерно 0,31 светового года.", compact: true },
             { number: "12 мс", description: "затакое время отдаём ответ с сервера. В 20 раз быстрее реакции человека", compact: true },
             { number: `>${number(counts.today, fallbackStats.today)}`, description: "раз смотрели расписание на сегодня" },
             { number: "РИС", description: "больше всех смотрели расписание в этом году", note: "В следующем сезоне сможем точно определить самую активную группу." },
-            { title: "35 дней подписки ИВИ", description: "Если сейчас подписки нет — бесплатно ✌️", note: "Забирай подарок по кнопке ниже.", kind: "gift" },
+            { title: "35 дней подписки ИВИ", description: "Если сейчас подписки нет — бесплатно ✌️", kind: "gift" },
         ];
     }
     function renderProgress() {
