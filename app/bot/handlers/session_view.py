@@ -68,9 +68,9 @@ async def show_session(
         f"🎓 {session_name}\n\n"
     )
 
-    text += format_lessons(
+    text += format_session_schedule_joined(
         lessons,
-        group_by_day=True,
+        callback.from_user.id,
     )
 
     await callback.message.edit_text(
