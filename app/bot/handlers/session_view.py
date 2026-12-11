@@ -12,8 +12,8 @@ from app.database.session_repository import (
     get_session_lessons,
 )
 
-from app.bot.services.formatter import (
-    format_lessons,
+from app.services.session_formatter import (
+    format_session_schedule_joined,
 )
 
 router = Router()
