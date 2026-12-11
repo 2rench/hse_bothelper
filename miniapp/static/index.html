@@ -19,7 +19,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
     <link
-        href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
         rel="stylesheet"
     >
 
@@ -36,19 +36,13 @@
 <div class="app-shell">
 
     <header class="topbar">
-        <a
-            class="ad-card"
-            href="https://go.2038.pro/af2f4b64c3bfa2a1?erid=LdtCKFJmG&m=61"
-            target="_blank"
-            rel="noopener noreferrer"
-        >
-            <div class="ad-card-head">
-                <span class="ad-card-title">спасибо хорошо</span>
-            </div>
-            <p class="ad-card-text">
-                🍏 Скидка до 20% в ЗЯ по промокоду СТАРТ
-            </p>
-        </a>
+        <button class="year-recap-banner" id="yearRecapButton" type="button" aria-label="Открыть итоги года">
+            <span class="year-recap-banner-copy">
+                <span class="year-recap-banner-eyebrow">HSE · 2026</span>
+                <span class="year-recap-banner-title">Итоги года</span>
+            </span>
+            <span class="year-recap-banner-action">Открыть истории <span aria-hidden="true">↗</span></span>
+        </button>
     </header>
 
 
@@ -564,24 +558,15 @@
 
 </div>
 
-<div
-    class="onboarding-overlay"
-    id="onboardingOverlay"
-    hidden
->
-    <div class="onboarding-hole" id="onboardingHole"></div>
-    <div class="onboarding-tip" id="onboardingTip">
-        <div class="onboarding-text">
-            Здесь можно посмотреть свободные и занятые аудитории
-        </div>
-        <button
-            type="button"
-            class="onboarding-close"
-            id="onboardingClose"
-        >
-            Понятно
-        </button>
-    </div>
+
+
+
+<div class="year-recap-overlay" id="yearRecapOverlay" hidden role="dialog" aria-modal="true" aria-label="Итоги года">
+    <div class="year-recap-backdrop"></div>
+    <div class="year-recap-progress" id="yearRecapProgress" aria-hidden="true"></div>
+    <button class="year-recap-close" id="yearRecapClose" type="button" aria-label="Закрыть">×</button>
+    <div class="year-recap-content" id="yearRecapContent"></div>
+    <div class="year-recap-tap-hint" aria-hidden="true">нажми справа, чтобы продолжить</div>
 </div>
 
 <div
@@ -619,6 +604,7 @@
 
 
 <script src="/static/app.js"></script>
+<script src="/static/year-recap.js"></script>
 
 </body>
 </html>
